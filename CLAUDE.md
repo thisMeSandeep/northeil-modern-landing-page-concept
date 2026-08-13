@@ -21,6 +21,12 @@
 - **Phosphor** for icons: import from `@phosphor-icons/react/ssr`, not the root. The root entry uses `useContext` and forces a client boundary; `/ssr` renders in Server Components. Hand-build SVGs only for dividers/decorative work Phosphor doesn't cover.
 - `clsx` + `tailwind-merge` for conditional classes. Prettier sorts Tailwind classes on save.
 
+## Type
+- **Instrument Serif** (display) + **Instrument Sans** (body), both via `next/font/google`, exposed as `font-serif` / `font-sans`.
+- The serif is 400-only. Every serif use in the designs is regular weight — if a heading seems to need bold, it's the wrong reading of the design.
+- Headings pair upright + true italic on the accent word ("*Momentum*", "*of work*", "*teammate*", "*No surprises*"). Use real `italic`, never a synthesised slant.
+- The `/designs` images are AI-generated mockups; their body text is generic grotesque mush with no identifiable typeface. Match the *character* — quiet sans, serif carries the personality — not the pixels.
+
 ## Build order — one step at a time, don't skip ahead
 1. Scaffold: project structure, base config, design tokens (colors/fonts/spacing pulled from the design images).
 2. Build one section's static layout first — responsive, matching the design pixel-for-pixel — before any animation.
