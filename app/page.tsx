@@ -1,9 +1,13 @@
-import Link from "next/link";
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/sections/hero/Hero";
 
 export default function Home() {
   return (
-    <Link href="/products" prefetch={true}>
-      Go to Products
-    </Link>
+    <>
+      <Navbar />
+      <main className="flex-1">
+        <Hero />
+      </main>
+    </>
   );
 }

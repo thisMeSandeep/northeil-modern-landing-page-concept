@@ -3,4 +3,50 @@
 @theme {
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --color-ground: oklch(96.2% 0.006 75.4);
+  --color-surface: oklch(98% 0.005 78.3);
+  --color-border: oklch(91.5% 0.009 67.7);
+
+  --color-ink: oklch(18.9% 0.008 118.6);
+  --color-ink-surface: oklch(25.5% 0.009 121);
+  --color-muted: oklch(44.2% 0.008 124.6);
+  --color-subtle: oklch(53.1% 0.008 124.6);
+  --color-faint: oklch(67.9% 0.01 119.7);
+
+  --color-accent: oklch(39.1% 0.029 152.6);
+  --color-accent-surface: oklch(33.6% 0.026 155.5);
+  --color-on-dark: oklch(96.2% 0.006 75.4);
+  --color-star: oklch(80.9% 0.15 78.1);
+
+  --text-display: clamp(2.75rem, 6.4vw, 5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.021em;
+
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+
+  --radius-card: 1.25rem;
+  --radius-field: 0.75rem;
+
+  --container-page: 80rem;
+
+  --spacing-section: 6rem;
+  --spacing-section-lg: 8rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-muted);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
 }

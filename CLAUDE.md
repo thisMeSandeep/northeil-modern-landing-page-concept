@@ -27,6 +27,13 @@
 - Headings pair upright + true italic on the accent word ("*Momentum*", "*of work*", "*teammate*", "*No surprises*"). Use real `italic`, never a synthesised slant.
 - The `/designs` images are AI-generated mockups; their body text is generic grotesque mush with no identifiable typeface. Match the *character* — quiet sans, serif carries the personality — not the pixels.
 
+## Color
+- Tokens in `app/globals.css` `@theme`, sampled from `/designs` (median for solid fills, 5th-percentile-darkest for text strokes) — not eyeballed. Don't re-pick them by eye.
+- Two dark families, each with a text tone and a *darker* fill tone: `ink`/`ink-surface` (near-black) and `accent`/`accent-surface` (forest green). The design uses near-black for the nav pill and green for CTAs — that distinction is deliberate, don't collapse it.
+- `surface` sits **lighter** than `ground`; cards lift off the page rather than recede. Borders are near-invisible (~6% darker than surface) — reach for the lift, not a hard rule.
+- The six mockups drift in warmth (#f9f8f5 → #f2eeea) because they're separately generated. Tokens use the mean; treat any per-image difference as noise, not intent.
+- Light-only. None of the designs have a dark variant — don't invent one.
+
 ## Build order — one step at a time, don't skip ahead
 1. Scaffold: project structure, base config, design tokens (colors/fonts/spacing pulled from the design images).
 2. Build one section's static layout first — responsive, matching the design pixel-for-pixel — before any animation.
