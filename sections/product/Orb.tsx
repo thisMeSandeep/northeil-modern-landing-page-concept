@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useInView } from "@/shared/useInView";
+import { usePrefersReducedMotion } from "@/shared/usePrefersReducedMotion";
 import { OrbFallback } from "./OrbFallback";
 
 // Keeps three.js out of the initial bundle entirely
@@ -11,15 +12,12 @@ const OrbScene = dynamic(() => import("./OrbScene").then((m) => m.OrbScene), {
 });
 
 export function Orb() {
-  const [animate, setAnimate] = useState(false);
+  const { ref, inView, seen } = useInView<HTMLDivElement>();
+  const reduced = usePrefersReducedMotion();
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setAnimate(!mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  return animate ? <OrbScene /> : <OrbFallback />;
+  return (
+    <div ref={ref} className="size-full">
+      {!reduced && seen ? <OrbScene active={inView} /> : <OrbFallback />}
+    </div>
+  );
 }

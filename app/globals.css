@@ -23,6 +23,10 @@
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.021em;
 
+  --text-section: clamp(2rem, 3.6vw, 3.5rem);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.018em;
+
   --text-lead: 1.125rem;
   --text-lead--line-height: 1.6;
 
