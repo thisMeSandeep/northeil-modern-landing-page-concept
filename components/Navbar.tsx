@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { LogoIcon } from "./LogoIcon";
+import { NavbarShell } from "./NavbarShell";
 
 const NAV = [
   { label: "Product", href: "/product" },
@@ -12,7 +13,7 @@ const NAV = [
 
 export function Navbar() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-ground/70 backdrop-blur-md">
+    <NavbarShell>
       <div className="mx-auto flex w-full max-w-page items-center gap-8 px-6 py-5 md:px-10">
         <Link
           href="/"
@@ -53,6 +54,6 @@ export function Navbar() {
           </Link>
         </div>
       </div>
-    </header>
+    </NavbarShell>
   );
 }

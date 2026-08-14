@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
   --color-ground: oklch(96.2% 0.006 75.4);
@@ -37,6 +38,24 @@
 
   --spacing-section: 6rem;
   --spacing-section-lg: 8rem;
+
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-rise: rise 0.75s var(--ease-reveal) backwards;
+  --animate-lift: lift 0.7s var(--ease-reveal) backwards;
+}
+
+/* Paired with an overflow-hidden parent: the line climbs out from under the clip */
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
 }
 
 @layer base {
@@ -52,5 +71,17 @@
     color: var(--color-ink);
     font-family: var(--font-serif);
     font-weight: 400;
+  }
+
+  /* Covers every section at once, including animations added later */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

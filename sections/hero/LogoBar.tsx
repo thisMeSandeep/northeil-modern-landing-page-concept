@@ -27,7 +27,7 @@ export function LogoBar() {
               height={logo.height}
               unoptimized
               loading="eager"
-              className="h-5 w-auto grayscale opacity-55"
+              className="h-5 w-auto opacity-55 grayscale"
             />
             <span className="text-lg tracking-tight text-faint">
               {logo.name}
