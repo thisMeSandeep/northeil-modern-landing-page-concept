@@ -5,8 +5,6 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { usePrefersReducedMotion } from "@/shared/usePrefersReducedMotion";
 import { HeroWater } from "./HeroWater";
 
-// `children` is the server-rendered <Image>, passed through rather than imported, so
-// the LCP asset keeps its priority hint and never enters the client bundle.
 export function HeroMedia({ children }: { children: ReactNode }) {
   const frame = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();

@@ -21,7 +21,7 @@ export function Hero() {
           src="/images/hero.webp"
           alt=""
           fill
-          priority
+          preload
           sizes="(min-width: 1024px) 58vw, 100vw"
           className="object-cover object-left"
         />
