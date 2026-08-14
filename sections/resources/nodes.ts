@@ -1,5 +1,7 @@
 // Single source of truth: the 3D scene and the HTML overlay both derive from these,
 // so a satellite sphere and its label can never drift apart.
+import { stable } from "@/shared/stageGeometry";
+
 export const CAM = { fov: 28, dist: 6.2 };
 const HALF = CAM.dist * Math.tan(((CAM.fov / 2) * Math.PI) / 180);
 
@@ -50,14 +52,14 @@ export const NODES = RAW.map((n) => {
   return {
     ...n,
     world: [wx, wy, 0] as [number, number, number],
-    leftPct: 50 + (wx / HALF) * 50,
-    topPct: 50 - (wy / HALF) * 50,
+    leftPct: stable(50 + (wx / HALF) * 50),
+    topPct: stable(50 - (wy / HALF) * 50),
   };
 });
 
 // Diameters as a % of the square canvas, so HTML/SVG layers match the 3D meshes
-export const SAT_PCT = ((SAT_R * 2) / (HALF * 2)) * 100;
-export const CORE_PCT = ((CORE_R * 2) / (HALF * 2)) * 100;
+export const SAT_PCT = stable(((SAT_R * 2) / (HALF * 2)) * 100);
+export const CORE_PCT = stable(((CORE_R * 2) / (HALF * 2)) * 100);
 
 // World units -> the fallback SVG's 400x400 viewBox, so both draw identical rings
-export const VB_SCALE = 200 / HALF;
+export const VB_SCALE = stable(200 / HALF);

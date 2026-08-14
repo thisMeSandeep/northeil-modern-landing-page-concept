@@ -1,4 +1,4 @@
-import { CAM, pctToWorld, worldToPct } from "@/shared/stageGeometry";
+import { CAM, pctToWorld, stable, worldToPct } from "@/shared/stageGeometry";
 
 export { CAM };
 
@@ -73,8 +73,8 @@ export function wirePoint(w: Wire, deg: number) {
   const k = CAM.dist / (CAM.dist - z);
 
   return {
-    x: 50 + worldToPct((x * cr - y * sr) * k),
-    y: 50 - worldToPct((x * sr + y * cr) * k),
+    x: stable(50 + worldToPct((x * cr - y * sr) * k)),
+    y: stable(50 - worldToPct((x * sr + y * cr) * k)),
   };
 }
 

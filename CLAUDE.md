@@ -60,6 +60,7 @@ Section-specific assets (scenes, SVGs) live next to that section, not in a share
 - Comments are single-line and explain *why*, not what: `// Rotates icon on scroll`, not a restatement of the code. No block comments.
 - No abstraction until it's needed twice — don't pre-build a generic `Section` wrapper for a single use case.
 - Name components after the design's own section names.
+- Any number derived from `Math.sin/cos/tan/pow/exp` that ends up in server-rendered markup must go through `stable()` in `shared/stageGeometry.ts` first. Those functions aren't required to be correctly rounded, so Node and the browser can disagree in the last bit and React reports a hydration mismatch. Client-only scenes (`ssr: false`) are exempt; stage-geometry modules and every `*Fallback` are not.
 
 ## Verify before moving to the next section
 - Background image loads correctly and is optimized.

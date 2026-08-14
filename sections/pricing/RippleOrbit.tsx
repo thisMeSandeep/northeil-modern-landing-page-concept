@@ -12,7 +12,8 @@ const RippleScene = dynamic(
 
 export function RippleOrbit() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[46rem]">
+    // Aspect is load-bearing: ripple.ts converts world units to stage % through it
+    <div className="relative mx-auto aspect-[7/5] w-full max-w-[46rem]">
       <SceneStage className="absolute inset-0" fallback={<RippleFallback />}>
         {(active) => <RippleScene active={active} />}
       </SceneStage>
@@ -37,7 +38,7 @@ export function RippleOrbit() {
       {CALLOUTS.map(({ title, body, to }) => (
         <div
           key={title}
-          className="absolute w-40"
+          className="absolute w-[22%]"
           style={{ left: `${to.x}%`, top: `${to.y}%` }}
         >
           <p className="text-[13px] font-medium text-ink">{title}</p>
