@@ -25,7 +25,8 @@ export function PearlOrb({ radius = 1 }: { radius?: number }) {
 
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
-    if (group.current) group.current.position.y = Math.sin(t * 0.65) * 0.05 * radius;
+    if (group.current)
+      group.current.position.y = Math.sin(t * 0.65) * 0.05 * radius;
     // Breathing inner light is what sells it as lit from within rather than shaded
     if (glow.current) glow.current.intensity = 1.6 + Math.sin(t * 1.05) * 0.5;
   });
@@ -60,7 +61,7 @@ export function PearlOrb({ radius = 1 }: { radius?: number }) {
       {/* Sits just proud of the front pole so it reads over the opaque sphere */}
       <Billboard position={[0, 0, radius * 1.01]}>
         <mesh>
-          <circleGeometry args={[radius * 0.4, 64]} />
+          <circleGeometry args={[radius * 0.52, 64]} />
           <meshBasicMaterial map={texture} transparent toneMapped={false} />
         </mesh>
       </Billboard>

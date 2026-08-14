@@ -38,9 +38,10 @@ export function VisionOrbit() {
       </svg>
 
       {CALLOUTS.map(({ title, to, align }) => (
+        // Width in % of the stage, so a label can never outgrow the room its elbow left it
         <p
           key={title}
-          className={`absolute w-32 text-xs leading-snug whitespace-pre-line text-ink ${align === "right" ? "text-right" : ""}`}
+          className={`absolute w-[17%] text-[0.68rem] leading-snug whitespace-pre-line text-ink xl:text-xs ${align === "right" ? "text-right" : ""}`}
           style={{
             top: `${to.y}%`,
             left: align === "left" ? `${to.x + 1}%` : undefined,
