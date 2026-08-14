@@ -76,9 +76,7 @@
   }
 }
 
-/* Mirrors lenis/dist/lenis.css. Inlined rather than @imported so there is no bare
-   specifier for the CSS pipeline to resolve. The height rule is load-bearing: the
-   root <html>/<body> carry h-full, which would cap the scrollable document. */
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -111,6 +109,42 @@ html.lenis body {
     color: var(--color-ink);
     font-family: var(--font-serif);
     font-weight: 400;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-faint);
+    background-clip: content-box;
+    border: 3px solid transparent;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-subtle);
+    border-width: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-muted);
+    border-width: 2px;
+  }
+
+  /* Chrome 121+ drops the pseudo-elements entirely once scrollbar-color is set, so
+     the standard properties are scoped to engines that never had them — Firefox. */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-faint) transparent;
+    }
   }
 
   /* Covers every section at once, including animations added later */
