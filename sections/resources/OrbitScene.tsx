@@ -15,7 +15,6 @@ import {
   SAT_SCALE,
 } from "./nodes";
 
-
 // Deterministic scatter — Math.random during render is impure and unstable across re-renders
 function hash(i: number) {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;

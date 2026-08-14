@@ -17,6 +17,8 @@ import {
   TrendUpIcon,
   UsersThreeIcon,
 } from "@phosphor-icons/react/ssr";
+import { Reveal } from "@/shared/Reveal";
+import { useReveal } from "@/shared/useReveal";
 
 const TOPICS = [
   { label: "All", Icon: SparkleIcon },
@@ -28,27 +30,102 @@ const TOPICS = [
 ];
 
 const RESOURCES = [
-  { title: "How Top Teams\nPlan Their Week", topic: "Productivity", Icon: CalendarCheckIcon, at: "top-[2%] left-[33%]", stem: 80 },
-  { title: "Automate Updates\nwith AI", topic: "AI & Automation", Icon: FlagIcon, at: "top-[5%] left-[64%]", stem: 120 },
-  { title: "Meeting Notes\nTemplate", topic: "Teamwork", Icon: NoteIcon, at: "top-[16%] left-[3%]", stem: 96 },
-  { title: "AI Prompt\nLibrary", topic: "AI & Automation", Icon: MagicWandIcon, at: "top-[26%] left-[21%]", stem: 64 },
-  { title: "Building a Culture\nof Clarity", topic: "Leadership", Icon: UsersThreeIcon, at: "top-[30%] left-[42%]", stem: 56 },
-  { title: "The Focus\nFramework", topic: "Productivity", Icon: CrosshairIcon, at: "top-[34%] left-[68%]", stem: 72 },
-  { title: "Project Brief\nTemplate", topic: "Strategy", Icon: FileTextIcon, at: "top-[56%] left-[4%]", stem: 60 },
-  { title: "OKR Planning\nTemplate", topic: "Strategy", Icon: ChartLineIcon, at: "top-[58%] left-[40%]", stem: 52 },
-  { title: "Decision Log\nTemplate", topic: "Leadership", Icon: TargetIcon, at: "top-[56%] left-[80%]", stem: 60 },
+  {
+    title: "How Top Teams\nPlan Their Week",
+    topic: "Productivity",
+    Icon: CalendarCheckIcon,
+    top: 2,
+    left: 33,
+    stem: 80,
+  },
+  {
+    title: "Automate Updates\nwith AI",
+    topic: "AI & Automation",
+    Icon: FlagIcon,
+    top: 5,
+    left: 64,
+    stem: 120,
+  },
+  {
+    title: "Meeting Notes\nTemplate",
+    topic: "Teamwork",
+    Icon: NoteIcon,
+    top: 16,
+    left: 3,
+    stem: 96,
+  },
+  {
+    title: "AI Prompt\nLibrary",
+    topic: "AI & Automation",
+    Icon: MagicWandIcon,
+    top: 26,
+    left: 21,
+    stem: 64,
+  },
+  {
+    title: "Building a Culture\nof Clarity",
+    topic: "Leadership",
+    Icon: UsersThreeIcon,
+    top: 30,
+    left: 42,
+    stem: 56,
+  },
+  {
+    title: "The Focus\nFramework",
+    topic: "Productivity",
+    Icon: CrosshairIcon,
+    top: 34,
+    left: 68,
+    stem: 72,
+  },
+  {
+    title: "Project Brief\nTemplate",
+    topic: "Strategy",
+    Icon: FileTextIcon,
+    top: 56,
+    left: 4,
+    stem: 60,
+  },
+  {
+    title: "OKR Planning\nTemplate",
+    topic: "Strategy",
+    Icon: ChartLineIcon,
+    top: 58,
+    left: 40,
+    stem: 52,
+  },
+  {
+    title: "Decision Log\nTemplate",
+    topic: "Leadership",
+    Icon: TargetIcon,
+    top: 56,
+    left: 80,
+    stem: 60,
+  },
 ];
+
+// Pins rise as a wave sweeping across the terrain rather than in source order
+const ORDER = new Map(
+  [...RESOURCES]
+    .sort((a, b) => a.left - b.left)
+    .map((r, rank) => [r.title, rank * 70]),
+);
 
 export function TopicExplorer() {
   const [topic, setTopic] = useState("All");
+  const { ref: terrainRef, shown: risen } = useReveal<HTMLDivElement>();
 
   return (
     <div className="mt-28">
       <div className="mx-auto max-w-page px-6 text-center md:px-10">
-        <h3 className="font-serif text-3xl text-ink">Discover what matters</h3>
-        <p className="mt-3 text-sm text-muted">
-          Select a topic or let AI surface recommendations for you.
-        </p>
+        <Reveal>
+          <h3 className="font-serif text-3xl text-ink">
+            Discover what matters
+          </h3>
+          <p className="mt-3 text-sm text-muted">
+            Select a topic or let AI surface recommendations for you.
+          </p>
+        </Reveal>
 
         <div
           role="group"
@@ -77,7 +154,10 @@ export function TopicExplorer() {
         </div>
       </div>
 
-      <div className="relative mt-12 h-[clamp(24rem,42vw,34rem)] w-full">
+      <div
+        ref={terrainRef}
+        className="relative mt-12 h-[clamp(24rem,42vw,34rem)] w-full"
+      >
         <Image
           src="/images/Pearl-Markers-on a-Dotted Terrain.webp"
           alt=""
@@ -89,22 +169,37 @@ export function TopicExplorer() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-ground to-transparent" />
 
         <div className="absolute inset-0 hidden lg:block">
-          {RESOURCES.map(({ title, topic: t, Icon, at, stem }) => {
+          {RESOURCES.map(({ title, topic: t, Icon, top, left, stem }) => {
             const dimmed = topic !== "All" && topic !== t;
+            const shown = risen;
+            const delay = `${ORDER.get(title)}ms`;
             return (
               <div
                 key={title}
-                className={`absolute ${at} transition-opacity duration-300 ${dimmed ? "opacity-25" : "opacity-100"}`}
+                className="group absolute transition-[opacity,transform] duration-700 ease-reveal"
+                style={{
+                  top: `${top}%`,
+                  left: `${left}%`,
+                  transitionDelay: delay,
+                  opacity: shown ? (dimmed ? 0.25 : 1) : 0,
+                  // Starts down where the stem's base will be, then climbs to its place
+                  transform: shown ? "none" : `translateY(${stem}px)`,
+                }}
               >
-                <div className="inline-flex items-center gap-2.5 rounded-xl border border-border bg-surface/90 px-3.5 py-2.5 shadow-sm backdrop-blur-sm">
+                <div className="inline-flex items-center gap-2.5 rounded-xl border border-border bg-surface/90 px-3.5 py-2.5 shadow-sm backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1">
                   <Icon className="size-4 shrink-0 text-subtle" aria-hidden />
                   <span className="text-xs leading-tight whitespace-pre-line text-ink">
                     {title}
                   </span>
                 </div>
+                {/* Scaled from the top so the base stays planted while the card rises */}
                 <div
-                  className="ml-5 w-px bg-linear-to-b from-border to-transparent"
-                  style={{ height: stem }}
+                  className="ml-5 w-px origin-top bg-linear-to-b from-border to-transparent transition-transform duration-700 ease-reveal"
+                  style={{
+                    height: stem,
+                    transitionDelay: delay,
+                    transform: shown ? "scaleY(1)" : "scaleY(0)",
+                  }}
                 />
               </div>
             );
