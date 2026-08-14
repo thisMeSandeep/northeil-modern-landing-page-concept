@@ -76,6 +76,28 @@
   }
 }
 
+/* Mirrors lenis/dist/lenis.css. Inlined rather than @imported so there is no bare
+   specifier for the CSS pipeline to resolve. The height rule is load-bearing: the
+   root <html>/<body> carry h-full, which would cap the scrollable document. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 @layer base {
   body {
     background-color: var(--color-ground);
