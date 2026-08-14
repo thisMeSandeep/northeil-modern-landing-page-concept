@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Northveil
 
-## Getting Started
+A landing page concept for a fictional AI workspace — built to a set of design
+references, with WebGL centrepieces and scroll- and cursor-driven motion.
 
-First, run the development server:
+![Northveil hero](public/sc.png)
+
+## Stack
+
+- **Next.js 16** (App Router) · React 19 · TypeScript
+- **Tailwind v4**, CSS-first — tokens live in `@theme`, there is no config file
+- **Three.js** via React Three Fiber for the orbs, ripples and hero water
+- **motion** for scroll-linked transforms, **lenis** for smooth scroll
+- **Bun** as the package manager
+
+## Getting started
+
+Requires Node 20.9+ and [Bun](https://bun.sh).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+bun run build    # production build
+bun run lint
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/          routes, layout, global CSS and design tokens
+sections/     one folder per page section, with its own scene and fallback
+shared/       geometry, hooks and the pearl orb reused across sections
+components/   navbar, logo mark, smooth scroll
+designs/      the reference images each section was built against
+```
 
-## Learn More
+Each section owns its own 3D scene and static fallback. Scenes are code-split,
+mount ahead of the viewport, and pause their frameloop once out of it.
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Every scene has a non-WebGL fallback and is skipped entirely under
+  `prefers-reduced-motion`. All copy is server-rendered — nothing waits on an
+  observer to become readable.
+- Layers that must line up (3D meshes, SVG leader lines, HTML labels) derive
+  from one geometry module per section rather than each guessing its own radii.
+- Numbers headed for server-rendered markup pass through `stable()` first;
+  `Math.sin`/`cos`/`pow` are not required to be correctly rounded, so Node and
+  the browser can disagree in the last bit and React reports a hydration
+  mismatch.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The design references in `designs/` are AI-generated mockups used as a target,
+not production assets.
