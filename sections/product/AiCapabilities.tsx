@@ -37,7 +37,8 @@ export function AiCapabilities() {
             AI at every step
           </p>
           <h3 className="mt-5 font-serif text-4xl text-ink">
-            AI that thinks like your best <em className="text-accent">teammate</em>.
+            AI that thinks like your best{" "}
+            <em className="text-accent">teammate</em>.
           </h3>
         </div>
 

@@ -33,7 +33,9 @@ export function ProductSection() {
       className="relative overflow-hidden pt-section lg:pt-section-lg"
     >
       <div className="mx-auto max-w-page px-6 md:px-10">
-        <p className="text-xs tracking-[0.18em] text-faint uppercase">Product</p>
+        <p className="text-xs tracking-[0.18em] text-faint uppercase">
+          Product
+        </p>
         <h2
           id="product-heading"
           className="mt-6 max-w-2xl font-serif text-display text-ink"
@@ -58,7 +60,6 @@ export function ProductSection() {
             </li>
           ))}
         </ol>
-
       </div>
 
       {/* Backdrop starts behind the card, so the mist reads through its lower half */}

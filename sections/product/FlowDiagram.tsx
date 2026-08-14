@@ -13,8 +13,7 @@ import {
   LightningIcon,
   TargetIcon,
 } from "@phosphor-icons/react/ssr";
-import { FlowBranches } from "./FlowBranches";
-import { Orb } from "./Orb";
+import { FlowStage } from "./FlowStage";
 
 const SCATTERED = [
   { label: "Ideas", Icon: LightbulbIcon, at: "top-[12%] left-[7%]" },
@@ -50,36 +49,31 @@ export function FlowDiagram() {
       <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-ground to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-ground to-transparent" />
 
-      <div className="absolute inset-0 hidden lg:block">
-        <FlowBranches />
+      <FlowStage
+        chips={
+          <>
+            {SCATTERED.map(({ label, Icon, at }) => (
+              <span
+                key={label}
+                className={`absolute ${at} inline-flex items-center gap-2 rounded-xl border border-border/70 bg-surface/70 px-3 py-2 text-xs text-subtle shadow-sm backdrop-blur-sm transition-transform duration-300 hover:-translate-y-0.5`}
+              >
+                <Icon className="size-4 text-faint" aria-hidden />
+                {label}
+              </span>
+            ))}
 
-        {SCATTERED.map(({ label, Icon, at }) => (
-          <span
-            key={label}
-            className={`absolute ${at} inline-flex items-center gap-2 rounded-xl border border-border/70 bg-surface/70 px-3 py-2 text-xs text-subtle shadow-sm backdrop-blur-sm`}
-          >
-            <Icon className="size-4 text-faint" aria-hidden />
-            {label}
-          </span>
-        ))}
-
-        {OUTCOMES.map(({ label, Icon, at }) => (
-          <span
-            key={label}
-            className={`absolute ${at} inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs text-ink shadow-md`}
-          >
-            <Icon className="size-4 text-accent" aria-hidden />
-            {label}
-          </span>
-        ))}
-      </div>
-
-      {/* Square so the camera aspect is 1 and the sphere can't clip against the canvas edges */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="aspect-square h-[62%] lg:h-[52%]">
-          <Orb />
-        </div>
-      </div>
+            {OUTCOMES.map(({ label, Icon, at }) => (
+              <span
+                key={label}
+                className={`absolute ${at} inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs text-ink shadow-md transition-transform duration-300 hover:-translate-y-0.5`}
+              >
+                <Icon className="size-4 text-accent" aria-hidden />
+                {label}
+              </span>
+            ))}
+          </>
+        }
+      />
     </div>
   );
 }
